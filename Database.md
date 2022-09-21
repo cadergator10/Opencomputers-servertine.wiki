@@ -18,7 +18,7 @@ Modules often get their own prefix and then sub permissions below that. The deve
 ## Module Installation
 
 You can install modules through the dev tab and clicking manage modules (or something like that) Then, move all the modules you want to the right list by selecting the module you want and clicking the button below the list.
-# indicates the module has requirements. It will automatically move all required modules to the right list if moved or be moved back to the left if it's required modules are moved back to the left list.
+\# indicates the module has requirements. It will automatically move all required modules to the right list if moved or be moved back to the left if it's required modules are moved back to the left list.
 % indicates there is database files that will be downloaded.
 @ indicates there is server files that will be downloaded.
 

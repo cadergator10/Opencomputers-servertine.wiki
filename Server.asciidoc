@@ -1,0 +1,13 @@
+# What is it?
+
+This is the hub in which the database and all external programs communicate with. It also stores all the data of the modules in it's list which is utilized by the database and server. Incredibly important and the 1st thing that should be installed.
+
+To install you just have to wget the raw data for the server into the computer and run it. It should all work by default, but you can change the cryptKey and port used in the settings.txt file that was made as well as debug mode.
+
+## Installing Modules
+
+The only way to install modules on the server is by installing it on the database. Go to database wiki for instructions.
+
+## Using server menu
+
+The server has a menu you can access by pressing enter. Once doing this, you are met with 3 options (2 that do something). The 1st one lets you delete all modules off the server. The 2nd one lets you reveal/hide port. The 3rd one just closes the menu.

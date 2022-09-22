@@ -4,7 +4,138 @@ The big thing about the Servertine system is its incredible modularity as well a
 
 # Server
 
-Will be added later
+The module that all your devices will be communicating with. Relatively simpler to program than the database module. Most variables are passed in the init function.
+
+## Passed Variables
+
+The variables passed in the init function listed more in detail. The 3 variables passed should be set to a local variable in the module so you can change it in other functions.
+
+### userList
+
+The userList is the first thing passed in the init function. It links directly to the userList on the server, so anything changed on it will change it for all modules and the server. It's labeled as settings on the module prefab.
+
+### device List
+
+The deviceList is the list of devices which sync their information with the server using setDevice. It's labeled as doors on the module prefab.
+
+### serverCommands
+
+The last variable passed is a table of server commands you can run. This will be explained more in the next part.
+
+## Server Functions
+
+These are server commands you can run to perform extra commands like print to screen or crypt string. 
+
+### crypt(string,reverse)
+
+Crypt the string given or decrypt it. Uses the cryptKey set on the server
+Set string to the string you want to decrypt or crypt.
+Set reverse to true to decrypt a string. Set it to false or leave as nil to encrypt a string.
+
+returns the encrypted/decrypted string.
+
+### copy(table)
+
+Deep copy a table. This ensures that a table is unlinked from the table. Normally, setting a table equal to another table still means that if you change the variable in one table, the other will change as well (they are the same). This clones the table, meaning they are not linked.
+
+set table to the table you want to copy.
+
+returns the cloned table.
+
+### send(direct,data,data2)
+
+Send a modemMessage to either all devices or the last device which communicated with the server. Supports the range extending system, so if you direct it to a device using the range extender, it auto routes it back to it.
+
+set direct to true if you want to send it only to the device which sent the message to the server. If false, it sends it to all devices it can (eg: broadcast it)
+Set data and data2 to the two data points you want to send over the modem.
+
+returns nothing.
+
+### modulemsg(command,data)
+
+Send a message to all modules using the command and data format. This is how you can communicate with other modules installed on the server.
+
+Set command to the command you want to send to the modules (what they check to perform actions on the data and such.
+Set data to the data being sent to the modules to process if the command matches
+
+Returns false if module not found, true and other data returned by the module if module was found.
+
+### print(message)
+
+Print a message on the database. You can either just type out the text or use the format of the returns for module.message.
+
+Set message to either a string or table:
+If string, it will just print it out on a new line in white text.
+If table, you can do more. It's a table of tables. Example: ``{{["text"]="first text in red",["color"]=0xFF0000,["line"]=true},{["text"]="second text in green",["color"]=0x00FF00,["line"]=true},{["text"]=" and blue",["color"]=0x0000FF,["line"]=false}}``
+
+returns nothing
+
+## Variables
+
+### module.name
+
+The name of the module. string
+
+### module.commands
+
+The commands you want to allow through the server. If a command is not shown in here, the command will not be processed by the server. Table of strings
+
+### module.skipcrypt
+
+The commands that are in module.commands which you do not want to decrypt the data. If a command is not here, then the server will decrypt the data it receives. Put a command here only if the received data is going to be not crypted. Table of strings.
+
+### module.table
+
+This is a keyed table used to check if the userList has it. If not, it is set to what the table equals.
+
+``
+module.table = {["apples"]={["worked"] = true}}
+--This will check if userList has apples in it. If not, then it will set apples in the userList to the default, which is {["worked"] = true}
+``
+
+### module.debug
+
+Will be set by the server if debug mode is enabled. Don't set this to anything but false. You can refer to this to perform certain functions if it's enabled.
+
+### module.version
+
+Set to the version of the module. This should be the same as the version set on the modules.txt file used to download files. Might be used to check for updates in the future.
+
+### module.id
+
+Set to the ID of the module in the modules.txt file used to install modules.
+
+## functions
+
+The functions called by the server.
+
+### module.init(settings,devices,serverCommands)
+
+The very first function called by the server when the server is started. Passes userList as settings, deviceList as devices, and serverCommands is special server commands you can run through the server. You can then save these functions as local functions so you can interface with them.
+
+### module.setup()
+
+Run right after init function and every time the userList is updated.
+
+### module.message(command,data)
+
+Called when a message is received by the server and the main server doesn't have the command saved.
+Command == command received by the server
+Data = data received along with the command
+
+If your command doesn't match at the end, you HAVE to return false.
+
+If your command matches, you can do whatever you want, and then at the end, you can return multiple data points:
+``return true, printdata, savetable, directmessage, modemdata1,modemdata2``
+first one must be true
+Set printData to a table of text to print out to the server log. Example pass through: ``{{["text"]="first text in red",["color"]=0xFF0000},{["text"]="second text in green",["color"]=0x00FF00,["line"]=true},{["text"]=" and blue",["color"]=0x0000FF,["line"]=false}}``
+Set saveTable to true if you updated the userList and need the server to save the table.
+Set directmessage to nil if you aren't sending anything over the modem, false if you want it to broadcast to everyone, true if you want to send it back to the device that sent the command to the server
+Set modemdata1 and modemdata2 to the data you want to send over the modem. You can leave it as nil if directmessage is nil or you dont want anything sent over that variable.
+
+### module.piggyback(command,data)
+
+Similar to module.message, except it's only run after the command is passed and/or is checked for all modules, and you don't return anything in the piggyback. It's kind of a way to check other module's
 
 # Database
 

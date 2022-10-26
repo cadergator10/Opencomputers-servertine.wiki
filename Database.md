@@ -26,6 +26,8 @@ Remember when installing modules, if you already have modules installed, reselec
 
 When done, click setup modules. This will install all modules on the server and database. You then have to restart the server and database.
 
+If you want to install modules not officially supported, you can go into settings in the dev module and add the raw url to their modules.txt file to the externalModules setting and save. It'll pull that file as well.
+
 ## Misc
 
 Nothing yet :P

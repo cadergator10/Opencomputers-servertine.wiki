@@ -10,6 +10,8 @@ The module that all your devices will be communicating with. Relatively simpler 
 
 The variables passed in the init function listed more in detail. The 3 variables passed should be set to a local variable in the module so you can change it in other functions.
 
+`function module.init(settings, doors, serverCommands)` 
+
 ### userList
 
 The userList is the first thing passed in the init function. It links directly to the userList on the server, so anything changed on it will change it for all modules and the server. It's labeled as settings on the module prefab.
@@ -70,11 +72,19 @@ If table, you can do more. It's a table of tables. Example: ``{{["text"]="first 
 
 returns nothing
 
+### configCheck(key)
+
+Check a setting changed/set by the database (if that setting's server value is set to true) explained more in the database module's module.config info
+
+Set key to the key of the setting you want to check.
+
+Returns either an int, string, or a boolean depending on the type of setting specified in the database module's module.config value.
+
 ## Variables
 
 ### module.name
 
-The name of the module. string
+The name of the module which is displayed on the module button. string
 
 ### module.commands
 
@@ -96,14 +106,6 @@ module.table = {["apples"]={["worked"] = true}}
 ### module.debug
 
 Will be set by the server if debug mode is enabled. Don't set this to anything but false. You can refer to this to perform certain functions if it's enabled.
-
-### module.version
-
-Set to the version of the module. This should be the same as the version set on the modules.txt file used to download files. Might be used to check for updates in the future.
-
-### module.id
-
-Set to the ID of the module in the modules.txt file used to install modules.
 
 ## functions
 
@@ -144,6 +146,8 @@ Compared to server module programming, the database is quite a bit harder to mak
 ## Passed variables
 
 These are the variables the database gives to you when it's run. It is the line that says, "local workspace, window, loc, database, style = table.unpack({...})"
+
+`local workspace, window, loc, database, style = table.unpack({...})`
 
 ### workspace
 
@@ -210,6 +214,24 @@ Set reverse to true if you want the return to be the inverse of what it would be
 If reverse is false or nil, then returns true if permission is found, false if no permission is found or is rejected.
 If reverse is true, then returns false if permission is found, true if no permission is found or is rejected.
 
+### database.dataBackup(id, data)
+
+Save data only over the database's session (until the program is closed)
+
+Set ID to the key of your save. string.
+Leave data empty (nil) to retrieve whatever is saved at that key or set it to something to set that key in the table to the new data.
+
+If data is nil, returns whatever is set to that key
+If data is not nil, returns true
+
+### database.checkConfig(key)
+
+Check a setting changed/set by the database. Explained more in the database module's module.config info
+
+Set key to the key of the setting you want to check.
+
+Returns either an int, string, or a boolean depending on the type of setting specified in the database module's module.config value.
+
 ## Variables
 
 ### module.name
@@ -228,17 +250,16 @@ A table of the keys that you want to both pull from the server and update to the
 
 Indicates if debug mode is enabled or disabled. Leave this at false, as if the database's debug mode is enabled, it will change this to true for you.
 
-### module.version
+### module.config
 
-Change this to the version of your module. In the future, the version might be used to alert the user if it's outdated.
+Adds buttons/inputs to the Dev module's setting module that you can use to change how your module behaves.
 
-``module.version = "1.2.3"``
-
-### module.id
-
-The ID of the module, this should be the same as on the module's text file that is used to download modules.
-
-``module.id = 1234``
+`[key] = {["label"] = "A Label",["type"]="bool/int/string",["default"]="whatever is set first",["server"]=false/true}`
+Set key to whatever key is used to retrieve using checkConfig(key)
+Set label to the label on the setting screen.
+Set type to what type of setting it is. bool is a button true/false, int is a number. string is a string input.
+Set default to whatever it is first set to upon first being installed. If bool, true or false; if int, a number; if string, a string input.
+Set server to true/false whether you want the server module to also have access to it (if it's a setting that the server modules use too)
 
 ## Functions
 

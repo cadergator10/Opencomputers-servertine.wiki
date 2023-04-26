@@ -20,9 +20,9 @@ The server has an auto sync function on it if you press enter, scroll to "show p
 2. Go to app store
 3. find Servertine Database
 4. install it
-5. Run the database. If you do not have the port shown you will have to set the port
-6. If you have to edit the cryptKey to something other than default or port, go to the dbsettings inside the .app folder for the database and change the cryptKey and port.
-7. In order to sign in, the username is "admin" and the password is "password" plus the port at the end, so if the port is 1234, the password would be "password1234". This will let you in with full priviledges (don't worry! As soon as you make an account, this login will no longer work!)
+5. Run the database. first time setup puts you into offline mode. There, if needed, you can change the cryptKey or port number in the database to match the server's. If any settings must be changed, perform the changes then save changes
+6. Click the X to close the database and run the program again.
+7. In order to sign in, the username is "admin" and the password is "password" plus the port at the end, so if the port is 1234, the password would be "password1234". This will let you in with full privileges (don't worry! As soon as you make an account, this login will no longer work!)
 8. Click the dev module and go into manage users
 9. Enter the username and password for your new account and add user.
 10. Click the user on the far left.
@@ -36,5 +36,9 @@ The server has an auto sync function on it if you press enter, scroll to "show p
 3. When you have all the modules you want, press setup modules on the right. This will install all the modules needed on the server and database.
 4. Restart server and database app
 5. All modules should be working and installed!
+
+## Anonymous Bug Reporting
+
+The system has an error handler built in. If the database or a module crashes, by default it will submit the error report to the developer and to myself (creator). If you want to disable this, you have to manually go into the dbsettings.txt file in the database's .app folder and set "anonymousreport" equal to false.
 
 That's pretty much it for the moment. More detail will be added sometime later!

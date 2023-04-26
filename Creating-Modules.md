@@ -145,9 +145,9 @@ Compared to server module programming, the database is quite a bit harder to mak
 
 ## Passed variables
 
-These are the variables the database gives to you when it's run. It is the line that says, "local workspace, window, loc, database, style = table.unpack({...})"
+These are the variables the database gives to you when it's run. It is the line that says, "local workspace, window, loc, database, style, compat = table.unpack({...})"
 
-`local workspace, window, loc, database, style = table.unpack({...})`
+`local workspace, window, loc, database, style, compat = table.unpack({...})`
 
 ### workspace
 
@@ -168,6 +168,10 @@ This is a table of functions you can run. They will be explained later in this w
 ### style
 
 This is the style table. You can use these style colors for your own modules to make them sync up with the database's color scheme.
+
+### compat 
+
+This is the Compat library configured by the database. DO NOT USE THE SYSTEM, FILESYSTEM, INTERNET, OR EVENT LIBRARIES! These libraries are meant to be saved in the compat library if I ever needed them, so if you need stuff added to this, let me know. If you try to use the MineOS or OpenOS version of these libraries or any other library, the chances are IT WILL CRASH ON THE OTHER if not careful. To view the different functions, view the Compat.lua file here  https://github.com/cadergator10/Opencomputers-servertine/blob/main/database/Compat.lua
 
 ## Database functions
 

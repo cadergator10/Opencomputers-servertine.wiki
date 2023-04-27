@@ -28,6 +28,20 @@ When done, click setup modules. This will install all modules on the server and 
 
 If you want to install modules not officially supported, you can go into settings in the dev module and add the raw url to their modules.txt file to the externalModules setting and save. It'll pull that file as well.
 
+## Anonymous Bug Reporting
+
+The system has an error handler built in. If the database or a module crashes, by default it will submit the error report to the developer and to myself (creator). If you want to disable this, you have to manually go into the dbsettings.txt file in the database's .app folder and set "anonymousreport" equal to false.
+
+## Module Updates
+
+If any updates are detected by the system (assuming you have internet card in) the database will alert you that updates are available. In order to install any updates, you have to do the steps in the Module Installation instructions above completely. If you wish to disable this, you will have to change it manually in the dbsettings.txt config. Soon, it should be a button made available in settings in the dev module, but at the moment its manual.
+
+## Updating Servertine
+
+If a new version of Servertine is released and you have an internet card in, you will receive a prompt that a new version of Servertine was released. If you wish to install the new version, you can simply click install (Server and all other components must be updated manually. Only database is automatic) This will install all new files. All settings, modules, and the userlist will all be preserved, so no data is lost. You can always deny the install either temporarily (it'll come up next time the db is started) or select the option which stops version checking. These can all be reverted or changed in bootconfig.txt file.
+
+In OpenOS, you can force a reinstall of all Database files by adding --install after you type the program name with a space before it. Example: if the boot file is named boot.lua, the command to start the program is `boot --install`
+
 ## Misc
 
 Nothing yet :P

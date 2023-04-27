@@ -302,3 +302,68 @@ module.close()
     return {"exampleKey","exampleKey2"}
 end
 ``
+
+# Using the Website
+
+Knowing how to add modules to the website is incredibly important to allowing others to use your program as well as testing your program easily on the system. I'll guide you though the simple parts on how to do this.
+
+Website is https://cadespc.com
+
+## First time account creation
+
+You must make an account on the website to post any modules.
+
+1. Click register in top right
+2. Enter your email, username, and password you would like to use.
+3. If successfully made, check your email for the email verification
+4. Click the button to verify
+
+If you would like to change any account info, simply click on "Hello <username>" in the top right and change your profile settings. Please ensure that your about me and avatar are completely appropriate. Anything inappropriate will not be tolerated.
+
+## Creating your module
+
+Modules cannot be deleted by yourself once made, so if you do want it removed, you'll need to ask cadergator10 (creator) to manually do it. This is to prevent lost dependencies breaking other modules.
+
+1. Click "Modules" in the top left
+2. Click "Create New Module" (if you are not signed in, this will not show)
+3. Enter a Name (name of module), Brief Details (info shown on Modules page), and the Description (info shown in your module's detail page). Please note: all of this can be changed later. When finished press create
+4. Make sure your back in the Modules page and click your new module
+5. In your module page, click "Edit Module"
+
+All good! You are now in the page to make changes to your module. Please go to "Editing the Module" for more info
+
+## Editing the module
+
+To edit your module, you navigate to it in the modules tab on the website, click your module, then click edit module. Now we get into setting up the actual module!
+
+### Main info
+
+Main info consists of the Name, Brief Details, Description, Requirements, and Optional Modules. You should know what the name, brief details, and description are, but not the other 2.
+
+Requirements are modules that are absolutely required by the module. In the module installer on the database, if you were to select this module for install, it would move all modules whom you specified it required as well, as well as move this module back to the "don't install" category if that requirement was moved back. You add requirements by putting in the ID's of the modules in the text box seperated by commas (these ID's are visible in the module's details page in the top right)
+
+Optional Modules are modules which this module can use to add extra functionality. You add modules here the same way as with requirements (id's of modules seperated by commas). only difference here is that it's purely visual on the website and does nothing else but to alert the user it has optional stuff.
+
+### File Management
+
+This is how you add the files to be downloaded with your module. A module must have ONE Main.lua file for a database module and server module in order to function. This is the file run by the database/server. You are not required to have both a server and a database module, you can have one or the other if you want. It depends on whether you need both. To create a file, you click "Create File", input into the text boxes all the info, and press "Create File"
+
+Path is the path it'll install. The main file would be "Main.lua". At the moment it only supports that much, I have not confirmed it supports folders (eg: folderone/file.lua) This is what it is named when installed on the server/database
+
+URL is the URL where the file can be downloaded. If using github (which I recommend over pastebin because of branches. You'll know in a bit) this is the raw url of the file to be downloaded.
+
+Developer URL is optional, but is SUPER HELPFUL for debugging. If you have a branch where you make all your changes for your next update, you can input the Raw URL of the development branch's file here and when the database is in development mode, it'll use this url instead. Another good thing to note is that, while the regular URL won't be used until published to the live build, the Developer URL is always used by developer mode in the edit page! That means you can use the developer url changes without having to push them to the live build! (sorry if this messed with your mind, I can't explain good lol)
+
+Check if this is a file for the server: Just as it sounds. If this file needs to be installed on the server, check it. Otherwise, leave it empty.
+
+### Publishing to Live Build (first time)
+
+if everything is valid, you can publish to live build. Simply click the publish to live build button. If any errors pop up, do what they say to try and remedy it. If all is good, it'll ask you to input an update description. You can leave it empty and just push it or input the update changelog. Since this is the first time of the module being published, it requires a manual review. If approved, the module will be available for download in the live branch and if this is your first ever module, you will receive the developer role (upgrade 😃). If denied, you should be alerted of it. If any foul play (meant to damage hardware or data) is found, you may receive a report on your account. You can then do any changes to your module on the edit page and try again.
+
+### Publishing new changes to Live Build
+
+No changes in the edit page ever are reflected in normal mode on the database. You are free to perform any changes on the edit page without worry of ruining the live build. If you want to push an update, simply do the "Publish to Live Build" thing again from before.
+
+### Incrementing Version
+
+If you don't want to modify any settings on the module and simply want to increment the version (eg: changes done to the program you want to update modules with), you can go to your module's details page and click "increment version" and input the changelog (or leave empty) and submit. Version will increase and update will be available.

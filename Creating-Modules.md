@@ -1,6 +1,7 @@
 # Overview
 
 The big thing about the Servertine system is its incredible modularity as well as the amount of power you get with it.
+I KNOW this is incredibly INCREDIBLY difficult to understand, which is why I am incredibly happy to provide whatever support I can with you on any project, whether it is discord messaging, voice chat, or some programming I'll happily support you! Just let me know! (discord: @cadergator10)
 
 # Server
 

@@ -53,6 +53,17 @@ Set data and data2 to the two data points you want to send over the modem.
 
 returns nothing.
 
+### advsend(address,link,port,data,data2)
+
+Similar to send, but with more features (and more customizability) but more difficult to fully utilize.
+Send a modemMessages to the device of your choice.
+address = the end device's modem uuid. set to nil to broadcast to every device on the network.
+link = the address of the linking card that is in the rangeextender program. This requires getting its uuid from the doorTable (doorTable[id]["repeat"] == (false or "uuid") if false, the device doesn't use the range extender. if a string, that is the UUID of the linking card. For more info on the details please reach out to me
+port = port you want to send out on. If set to nil, it uses the modemPort set by the user.
+data and data2 is the data to be sent over the modem.
+
+returns nothing.
+
 ### modulemsg(command,data)
 
 Send a message to all modules using the command and data format. This is how you can communicate with other modules installed on the server.
